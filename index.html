@@ -81,7 +81,7 @@ h2{font-size:2rem;margin:56px 0 16px}
 <p id="empty" hidden></p>
 <h2 id="build">Build your own cake</h2>
 <div class="builder"><label>Flavour<select id="fl"><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmali</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></label><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div>
-<div class="info"><div><b>Visit</b>House No. 538, Ward No. 02, Shanti Nagar,<br>Khusbhu Beauty Parlour, Bagbahara – 493449</div><div><b>Hours</b>Daily, 8 am to 10 pm</div><div><b>Instagram</b><a href="https://www.instagram.com/_moni_cake__/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@_moni_cake__</a></div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
+<div class="info"><div><b>Visit</b>Your shop address here</div><div><b>Hours</b>Daily, 9 am to 9 pm</div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
 </div>
 <div class="cart" id="cart" hidden aria-live="polite"><span id="sum"></span><span><button id="clear">Clear</button> <a class="btn wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to order</a></span></div>
 
@@ -132,7 +132,25 @@ tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x==
 const order=[];
 const waLink=text=>"https://wa.me/916260434338?text="+encodeURIComponent(text);
 document.querySelectorAll(".wa-order").forEach(a=>a.addEventListener("click",()=>{a.href=waLink(order.length?"Hello Moni’s Delight, I want to order:\n"+order.map((x,i)=>`${i+1}. ${x}`).join("\n")+`\nTotal: ₹${t}`:"Hello Moni’s Delight, I want to order a cake.")}));
-document.getElementById("waBook").addEventListener("click",ev=>{ev.currentTarget.href=waLink(`Hello Moni’s Delight, I want to book a custom cake.\nFlavour: ${fl.selectedOptions[0].text}\nSize: ${sz.selectedOptions[0].text}\nEstimated price: ${document.getElementById("est").textContent}`)});
+const waBook=document.getElementById("waBook");
+const refInput=document.getElementById("ref");
+waBook.addEventListener("click",async ev=>{
+  ev.preventDefault();
+  const file=refInput.files && refInput.files[0];
+  const message=`Hello Moni’s Delight, I want to book a custom cake.\nFlavour: ${fl.selectedOptions[0].text}\nSize: ${sz.selectedOptions[0].text}\nEstimated price: ${document.getElementById("est").textContent}${file?"\nReference image: attached with this share":""}`;
+  if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file],title:"Custom cake reference",text:message});
+    }catch(error){
+      if(error.name!=="AbortError") alert("Image share nahi ho payi. WhatsApp kholkar image manually attach kar dein.");
+    }
+    return;
+  }
+  window.open(waLink(message),"_blank","noopener");
+  if(file){
+    alert("Is browser mein image direct share support nahi hai. WhatsApp chat khulne par attachment (📎) par click karke wahi reference image manually select kar dein. Cake details message mein ready hain.");
+  }
+});
 </script>
 </body>
 </html>
