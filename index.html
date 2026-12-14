@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moni’s Delight</title>
-<meta name="claude:search" content="An online ordering style website for a bakery called Moni’s Delight. Visitors filter regular, topper and customized cakes by category, add items to a cart, see the total and estimate the price of a custom cake with a reference photo preview. Clean card-based layout with a floating order bar.">
+<title>Monu’s Delight</title>
+<meta name="claude:search" content="An online ordering style website for a bakery called Monu’s Delight. Visitors filter regular, topper and customized cakes by category, add items to a cart, see the total and estimate the price of a custom cake with a reference photo preview. Clean card-based layout with a floating order bar.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--bg:#faf7f4;--card:#fff;--ink:#2b1b17;--soft:#7d6a64;--line:#ece3dd;--accent:#8c2f45;--on:#fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -49,7 +49,27 @@ h2{font-size:2rem;margin:56px 0 16px}
 .cart{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94%,520px);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cart[hidden]{display:none}
 .item{transition:transform .2s,box-shadow .2s}.item:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px var(--accent)}
-.hero{background:linear-gradient(120deg,var(--card) 45%,color-mix(in srgb,var(--accent) 22%,var(--card)))}
+.foot{margin:48px 0 110px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.foot .ig{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:500;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.foot .ig svg{color:var(--accent)}.foot .ig:hover{border-color:var(--accent)}
+.foot small{color:var(--soft)}
+/* hero photo slider */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(380px,64vh,560px);background:#231a18;border-color:transparent}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;z-index:0}
+.hero .slide.prev{opacity:1;z-index:1}
+.hero .slide.on{opacity:1;z-index:2;animation:wipe 1.1s cubic-bezier(.77,0,.18,1) both}
+.hero .slide.on.init{animation:none}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(24,12,9,.82) 0%,rgba(24,12,9,.55) 50%,rgba(24,12,9,.12) 100%)}
+.hero>div{position:relative;z-index:4}
+.hero h1,.hero p{color:#fff}
+.hero p{color:rgba(255,255,255,.88)}
+.hero .dots{position:absolute;left:clamp(28px,6vw,64px);bottom:20px;display:flex;gap:10px;z-index:5}
+.hero .dots button{position:relative;padding:0;width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .3s,background .3s}
+.hero .dots button::before{content:"";position:absolute;inset:-12px -4px}
+.hero .dots button[aria-current="true"]{width:28px;background:#fff}
+@media (max-width:640px){.hero::before{background:linear-gradient(180deg,rgba(24,12,9,.55),rgba(24,12,9,.8))}}
+@media (prefers-reduced-motion:reduce){.hero .slide.on{animation:none}}
 .builder{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end}
 .builder label{display:block;font-weight:700}
 .builder select{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
@@ -72,9 +92,9 @@ h2{font-size:2rem;margin:56px 0 16px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="logo">Moni’s Delight</div><a class="btn" href="#menu">Order now</a></div></nav>
+<nav><div class="wrap"><div class="logo">Monu’s Delight</div><a class="btn" href="#menu">Order now</a></div></nav>
 <div class="wrap">
-<header class="hero"><div><h1>Fresh from our oven to your table</h1><p>Cakes baked every morning. Pick your favourites and call to order.</p><a class="btn" href="#menu">Browse the menu</a></div><div class="big" aria-hidden="true">🎂</div></header>
+<header class="hero"><img class="slide on init" src="images/hero-fairy.jpg" alt="Purple fairy cake with butterfly wings" style="object-position:50% 30%" decoding="async"><img class="slide" src="images/hero-butterfly.jpg" alt="Blue butterfly fairy cake" style="object-position:50% 30%" loading="lazy" decoding="async"><img class="slide" src="images/hero-pokemon.jpg" alt="Pokemon theme cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-cars.jpg" alt="Cars theme birthday cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-tomjerry.jpg" alt="Tom and Jerry bento cake" style="object-position:50% 55%" loading="lazy" decoding="async"><img class="slide" src="images/hero-beauty.jpg" alt="Beauty queen makeup cake" style="object-position:50% 30%" loading="lazy" decoding="async"><div><h1>Fresh from our oven to your table</h1><p>Cakes baked every morning. Pick your favourites and call to order.</p><a class="btn" href="#menu">Browse the menu</a></div><div class="dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button></div></header>
 <h2 id="menu">Our menu</h2>
 <div class="tabs"><button data-f="all" aria-pressed="true">All</button><button data-f="cake" aria-pressed="false">Cakes</button><button data-f="topper" aria-pressed="false">Topper Cakes</button><button data-f="custom" aria-pressed="false">Customized Cakes</button></div>
 <div class="grid" id="grid"></div>
@@ -82,6 +102,7 @@ h2{font-size:2rem;margin:56px 0 16px}
 <h2 id="build">Build your own cake</h2>
 <div class="builder"><label>Flavour<select id="fl"><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmali</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></label><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div>
 <div class="info"><div><b>Visit</b>Your shop address here</div><div><b>Hours</b>Daily, 9 am to 9 pm</div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
+<footer class="foot"><a class="ig" href="https://www.instagram.com/_moni_cake__/" target="_blank" rel="noopener" aria-label="Instagram @_moni_cake__"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Follow us on Instagram <b>@_moni_cake__</b></span></a><small>© Monu’s Delight</small></footer>
 </div>
 <div class="cart" id="cart" hidden aria-live="polite"><span id="sum"></span><span><button id="clear">Clear</button> <a class="btn wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to order</a></span></div>
 
@@ -98,6 +119,11 @@ h2{font-size:2rem;margin:56px 0 16px}
   </div>
 </div>
 <script>
+(function(){var sl=[].slice.call(document.querySelectorAll(".hero .slide")),dt=[].slice.call(document.querySelectorAll(".hero .dots button")),cur=0,t;if(sl.length<2)return;
+function go(n){if(n===cur)return;sl.forEach(function(x){x.classList.remove("prev")});sl[cur].classList.remove("on","init");sl[cur].classList.add("prev");cur=n;sl[cur].classList.add("on");dt.forEach(function(d,i){d.setAttribute("aria-current",i===cur?"true":"false")})}
+function start(){clearInterval(t);t=setInterval(function(){go((cur+1)%sl.length)},4500)}
+dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);start()})});start()})();
+
 const items=[["cake","🍫","Chocolate Truffle Cake","Starting at ₹650 · Minimum 500 g",650,"images/cake-1.jpg",["images/cake-1.jpg","images/cake-2.jpg"]],["cake","🍰","RedValvet Cake","₹450 · Minimum 500 g",450,"images/cake-8.jpg"],["custom","🫐","Blue Berry Cake","₹350 · Minimum 500 g",350,"images/cake-9.jpg"],["cake","🍓","Fresh Fruit Cake","",400,"images/cake-3.jpg"],["cake","🎂","Rainbow KitKat Gems Cake","500 g · Starting at ₹500",500,'images/cake-4.jpg'],["cake","🎂","Rasmalai Cake","₹450 · Minimum 500 g",450,"images/cake-5.jpg"],["cake","🎂","Black Forest Cake","Starting at ₹400 · 500 g to 20 kg",400,"images/cake-6.jpg",null,true],["cake","🎂","Motichoor Cake","Starting at ₹500 · 500 g to 20 kg",500,"images/cake-7.jpg"]];
 const grid=document.getElementById("grid");let n=0,t=0;
 items.forEach(([c,e,name,d,p,img,gallery,sizes])=>{if(!gallery&&img)gallery=[img];const el=document.createElement("div");el.className="item";el.dataset.c=c;el.innerHTML=`<div class="pic" ${gallery?'role="button" tabindex="0" aria-label="View photos of '+name+'"':''}>${img?`<img src="${img}" alt="${name}">`:e}</div><b>${name}</b><div class="row"><span class="amt">₹${p}</span><button aria-label="Add ${name}">Add</button></div>`;let price=p;if(c!=="pastry")addSizes(el,p,v=>price=v);el.querySelector(".row button").onclick=()=>{n++;t+=price;const b=el.querySelector(".size-btn");order.push(`${name} (${b?b.textContent.replace("Size: ","").replace(" ▾",""):"500 g"}) - ₹${price}${img&&location.protocol.startsWith("http")?"\nPhoto: "+new URL(img,location.href).href:""}`);show()};if(gallery){const open=()=>openGallery(gallery,name);const pic=el.querySelector(".pic");pic.onclick=open;pic.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}grid.append(el)});
@@ -131,13 +157,13 @@ const tabs=document.querySelectorAll(".tabs button");
 tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===b));[...grid.children].forEach(i=>i.hidden=b.dataset.f!=="all"&&i.dataset.c!==b.dataset.f);const em=document.getElementById("empty");em.hidden=[...grid.children].some(i=>!i.hidden);em.innerHTML=b.dataset.f==="custom"?'Want a cake made your way? <a href="#build">Design it here</a>.':"Topper cakes coming soon."});
 const order=[];
 const waLink=text=>"https://wa.me/916260434338?text="+encodeURIComponent(text);
-document.querySelectorAll(".wa-order").forEach(a=>a.addEventListener("click",()=>{a.href=waLink(order.length?"Hello Moni’s Delight, I want to order:\n"+order.map((x,i)=>`${i+1}. ${x}`).join("\n")+`\nTotal: ₹${t}`:"Hello Moni’s Delight, I want to order a cake.")}));
+document.querySelectorAll(".wa-order").forEach(a=>a.addEventListener("click",()=>{a.href=waLink(order.length?"Hello Monu’s Delight, I want to order:\n"+order.map((x,i)=>`${i+1}. ${x}`).join("\n")+`\nTotal: ₹${t}`:"Hello Monu’s Delight, I want to order a cake.")}));
 const waBook=document.getElementById("waBook");
 const refInput=document.getElementById("ref");
 waBook.addEventListener("click",async ev=>{
   ev.preventDefault();
   const file=refInput.files && refInput.files[0];
-  const message=`Hello Moni’s Delight, I want to book a custom cake.\nFlavour: ${fl.selectedOptions[0].text}\nSize: ${sz.selectedOptions[0].text}\nEstimated price: ${document.getElementById("est").textContent}${file?"\nReference image: attached with this share":""}`;
+  const message=`Hello Monu’s Delight, I want to book a custom cake.\nFlavour: ${fl.selectedOptions[0].text}\nSize: ${sz.selectedOptions[0].text}\nEstimated price: ${document.getElementById("est").textContent}${file?"\nReference image: attached with this share":""}`;
   if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
     try{
       await navigator.share({files:[file],title:"Custom cake reference",text:message});
