@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moni’s Delight</title>
+<meta name="claude:search" content="An online ordering style website for a bakery called Moni’s Delight. Visitors filter regular, topper and customized cakes by category, add items to a cart, see the total and estimate the price of a custom cake with a reference photo preview. Clean card-based layout with a floating order bar.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#faf7f4;--card:#fff;--ink:#2b1b17;--soft:#7d6a64;--line:#ece3dd;--accent:#8c2f45;--on:#fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171110;--card:#231a18;--ink:#f6ece8;--soft:#b8a49e;--line:#382b28;--accent:#f0a3b4;--on:#2b0f16;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171110;--card:#231a18;--ink:#f6ece8;--soft:#b8a49e;--line:#382b28;--accent:#f0a3b4;--on:#2b0f16;color-scheme:dark}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",sans-serif}
+h1,h2,.logo{font-family:Fraunces,Georgia,serif;line-height:1.12}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-size:1.35rem}
+button,.btn{font:700 .92rem "Plus Jakarta Sans",sans-serif;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;background:var(--accent);color:var(--on);display:inline-block}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,6vw,64px);display:flex;justify-content:space-between;align-items:center;gap:24px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);max-width:13ch}
+.hero p{color:var(--soft);margin:16px 0 26px;max-width:40ch}
+.big{font-size:clamp(4rem,16vw,11rem);line-height:1}
+h2{font-size:2rem;margin:56px 0 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin-bottom:20px}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
+.item[hidden]{display:none}
+.pic{height:160px;border-radius:14px;display:grid;place-items:center;overflow:hidden;font-size:4.6rem;background:color-mix(in srgb,var(--accent) 12%,var(--card))}.pic[role=button]{cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.item b{display:block;margin:12px 4px 0}
+.item small{display:block;margin:0 4px;color:var(--soft)}
+.item.sizing{position:relative;z-index:30}
+.size{position:relative;margin:10px 4px 0}
+.size .size-btn{width:100%}
+.size-list{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:140px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--accent);border-radius:10px}
+.size-list[hidden]{display:none}
+.size .size-list button{display:block;width:100%;text-align:left;background:transparent;color:inherit;border-radius:0;padding:8px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 2px;font-weight:700}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:56px 0 130px}
+.info div{border-top:2px solid var(--ink);padding-top:14px;color:var(--soft)}
+.info b{display:block;color:var(--ink)}
+.cart{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94%,520px);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cart[hidden]{display:none}
+.item{transition:transform .2s,box-shadow .2s}.item:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px var(--accent)}
+.hero{background:linear-gradient(120deg,var(--card) 45%,color-mix(in srgb,var(--accent) 22%,var(--card)))}
+.builder{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:end}
+.builder label{display:block;font-weight:700}
+.builder select{width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.builder .fld{font-weight:700}.bsz{position:relative;margin-top:6px}.bsz-btn{width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:500;display:flex;justify-content:space-between}
+.bsz-list{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:40;max-height:140px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--accent);border-radius:10px}.bsz-list[hidden]{display:none}
+.bsz-list button{display:block;width:100%;text-align:left;background:transparent;color:inherit;border-radius:0;padding:8px 12px;font-weight:500}.bsz-list button[aria-selected=true]{background:color-mix(in srgb,var(--accent) 15%,transparent);font-weight:700}
+.price{font:600 2.2rem Fraunces,Georgia,serif;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.item{transition:none}}
+@media(max-width:600px){.big{display:none}}
+
+.gallery-modal{position:fixed;inset:0;z-index:20;background:rgba(18,12,10,.92);display:none;align-items:center;justify-content:center;padding:22px}
+.gallery-modal.open{display:flex}
+.gallery-panel{width:min(94vw,760px);display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff}
+.gallery-photo{width:100%;height:min(72vh,760px);object-fit:contain;border-radius:14px;touch-action:pan-y;background:#100d0c}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:18px}
+.gallery-controls button,.gallery-close{background:#fff;color:#2b1b17}
+.gallery-close{position:absolute;top:18px;right:18px;padding:9px 14px}
+.gallery-count{font-size:.9rem;opacity:.9}
+#empty a{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">Moni’s Delight</div><a class="btn" href="#menu">Order now</a></div></nav>
+<div class="wrap">
+<header class="hero"><div><h1>Fresh from our oven to your table</h1><p>Cakes baked every morning. Pick your favourites and call to order.</p><a class="btn" href="#menu">Browse the menu</a></div><div class="big" aria-hidden="true">🎂</div></header>
+<h2 id="menu">Our menu</h2>
+<div class="tabs"><button data-f="all" aria-pressed="true">All</button><button data-f="cake" aria-pressed="false">Cakes</button><button data-f="topper" aria-pressed="false">Topper Cakes</button><button data-f="custom" aria-pressed="false">Customized Cakes</button></div>
+<div class="grid" id="grid"></div>
+<p id="empty" hidden></p>
+<h2 id="build">Build your own cake</h2>
+<div class="builder"><label>Flavour<select id="fl"><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmali</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></label><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div>
+<div class="info"><div><b>Visit</b>House No. 538, Ward No. 02, Shanti Nagar,<br>Khusbhu Beauty Parlour, Bagbahara – 493449</div><div><b>Hours</b>Daily, 8 am to 10 pm</div><div><b>Instagram</b><a href="https://www.instagram.com/_moni_cake__/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">@_moni_cake__</a></div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
+</div>
+<div class="cart" id="cart" hidden aria-live="polite"><span id="sum"></span><span><button id="clear">Clear</button> <a class="btn wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to order</a></span></div>
+
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Chocolate Truffle Cake photos">
+  <button class="gallery-close" id="galleryClose" aria-label="Close gallery">✕</button>
+  <div class="gallery-panel">
+    <img class="gallery-photo" id="galleryPhoto" alt="Chocolate Truffle Cake photo">
+    <div class="gallery-controls">
+      <button id="galleryPrev" aria-label="Previous photo">‹</button>
+      <span class="gallery-count" id="galleryCount">1 / 2</span>
+      <button id="galleryNext" aria-label="Next photo">›</button>
+    </div>
+    <small>Swipe left or right to view next photo</small>
+  </div>
+</div>
+<script>
+const items=[["cake","🍫","Chocolate Truffle Cake","Starting at ₹650 · Minimum 500 g",650,"images/cake-1.jpg",["images/cake-1.jpg","images/cake-2.jpg"]],["cake","🍰","RedValvet Cake","₹450 · Minimum 500 g",450,"images/cake-8.jpg"],["custom","🫐","Blue Berry Cake","₹350 · Minimum 500 g",350,"images/cake-9.jpg"],["cake","🍓","Fresh Fruit Cake","",400,"images/cake-3.jpg"],["cake","🎂","Rainbow KitKat Gems Cake","500 g · Starting at ₹500",500,'images/cake-4.jpg'],["cake","🎂","Rasmalai Cake","₹450 · Minimum 500 g",450,"images/cake-5.jpg"],["cake","🎂","Black Forest Cake","Starting at ₹400 · 500 g to 20 kg",400,"images/cake-6.jpg",null,true],["cake","🎂","Motichoor Cake","Starting at ₹500 · 500 g to 20 kg",500,"images/cake-7.jpg"]];
+const grid=document.getElementById("grid");let n=0,t=0;
+items.forEach(([c,e,name,d,p,img,gallery,sizes])=>{if(!gallery&&img)gallery=[img];const el=document.createElement("div");el.className="item";el.dataset.c=c;el.innerHTML=`<div class="pic" ${gallery?'role="button" tabindex="0" aria-label="View photos of '+name+'"':''}>${img?`<img src="${img}" alt="${name}">`:e}</div><b>${name}</b><div class="row"><span class="amt">₹${p}</span><button aria-label="Add ${name}">Add</button></div>`;let price=p;if(c!=="pastry")addSizes(el,p,v=>price=v);el.querySelector(".row button").onclick=()=>{n++;t+=price;const b=el.querySelector(".size-btn");order.push(`${name} (${b?b.textContent.replace("Size: ","").replace(" ▾",""):"500 g"}) - ₹${price}${img&&location.protocol.startsWith("http")?"\nPhoto: "+new URL(img,location.href).href:""}`);show()};if(gallery){const open=()=>openGallery(gallery,name);const pic=el.querySelector(".pic");pic.onclick=open;pic.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}grid.append(el)});
+
+function addSizes(el,base,set){const box=document.createElement("div");box.className="size";box.innerHTML='<button type="button" class="size-btn" aria-expanded="false">Size: 500 g ▾</button><div class="size-list" hidden></div>';const btn=box.firstChild,list=box.lastChild,row=el.querySelector(".row");for(let k=1;k<=40;k++){const label=k===1?"500 g":k/2+" kg",cost=base*k,o=document.createElement("button");o.type="button";o.textContent=`${label} · ₹${cost}`;o.onclick=()=>{set(cost);btn.textContent=`Size: ${label} ▾`;row.querySelector(".amt").textContent="₹"+cost;closeSizes()};list.append(o)}btn.onclick=ev=>{ev.stopPropagation();const open=list.hidden;closeSizes();list.hidden=!open;btn.setAttribute("aria-expanded",open);el.classList.toggle("sizing",open)};list.onclick=ev=>ev.stopPropagation();el.insertBefore(box,row)}
+function closeSizes(){document.querySelectorAll(".bsz-list").forEach(l=>{l.hidden=true;l.previousSibling.setAttribute("aria-expanded","false")});document.querySelectorAll(".size-list").forEach(l=>{l.hidden=true;l.previousSibling.setAttribute("aria-expanded","false");l.closest(".item").classList.remove("sizing")})}
+document.addEventListener("click",closeSizes);
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSizes()});
+
+const galleryModal=document.getElementById("galleryModal"),galleryPhoto=document.getElementById("galleryPhoto"),galleryCount=document.getElementById("galleryCount");
+let activeGallery=[],activePhoto=0,touchStartX=0;
+function renderGallery(){galleryPhoto.src=activeGallery[activePhoto];galleryCount.textContent=`${activePhoto+1} / ${activeGallery.length}`}
+function openGallery(images,name){galleryModal.setAttribute("aria-label",name+" photos");galleryPhoto.alt=name+" photo";const one=images.length<2;galleryModal.querySelector(".gallery-controls").style.display=one?"none":"";galleryModal.querySelector(".gallery-panel small").style.display=one?"none":"";activeGallery=images;activePhoto=0;renderGallery();galleryModal.classList.add("open");document.body.style.overflow="hidden"}
+function closeGallery(){galleryModal.classList.remove("open");document.body.style.overflow=""}
+function moveGallery(step){if(activeGallery.length<2)return;activePhoto=(activePhoto+step+activeGallery.length)%activeGallery.length;renderGallery()}
+document.getElementById("galleryClose").onclick=closeGallery;
+document.getElementById("galleryPrev").onclick=()=>moveGallery(-1);
+document.getElementById("galleryNext").onclick=()=>moveGallery(1);
+galleryModal.onclick=e=>{if(e.target===galleryModal)closeGallery()};
+document.addEventListener("keydown",e=>{if(!galleryModal.classList.contains("open"))return;if(e.key==="Escape")closeGallery();if(e.key==="ArrowRight")moveGallery(1);if(e.key==="ArrowLeft")moveGallery(-1)});
+galleryPhoto.addEventListener("touchstart",e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+galleryPhoto.addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>45)moveGallery(dx<0?1:-1)},{passive:true});
+
+function show(){cart.hidden=!n;sum.textContent=`${n} item${n>1?"s":""}, ₹${t}`}
+document.getElementById("clear").onclick=()=>{n=t=0;order.length=0;show()};
+const fl=document.getElementById("fl"),sz=document.getElementById("sz");
+const upd=()=>document.getElementById("est").textContent="₹"+fl.value*sz.value;fl.onchange=sz.onchange=upd;upd();
+(()=>{const box=document.createElement("div");box.className="bsz";box.innerHTML='<button type="button" class="bsz-btn" aria-haspopup="listbox" aria-expanded="false"></button><div class="bsz-list" role="listbox" hidden></div>';const btn=box.firstChild,list=box.lastChild;sz.after(box);const label=()=>{btn.innerHTML=`<span>${sz.selectedOptions[0].text}</span><span>▾</span>`;[...list.children].forEach(o=>o.setAttribute("aria-selected",o.dataset.v===sz.value))};[...sz.options].forEach(op=>{const o=document.createElement("button");o.type="button";o.setAttribute("role","option");o.dataset.v=op.value;o.textContent=op.text;o.onclick=e=>{e.stopPropagation();sz.value=op.value;sz.dispatchEvent(new Event("change"));label();close()};list.append(o)});const close=()=>{list.hidden=true;btn.setAttribute("aria-expanded","false")};btn.onclick=e=>{e.stopPropagation();const o=list.hidden;closeSizes();if(o){list.hidden=false;btn.setAttribute("aria-expanded","true");const cur=list.querySelector("[aria-selected=true]");list.scrollTop=cur?cur.offsetTop-list.offsetTop:0}else close()};list.onclick=e=>e.stopPropagation();document.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});sz.addEventListener("change",label);label()})();
+document.getElementById("ref").onchange=e=>{const f=e.target.files[0],img=document.getElementById("prev");if(!f){img.style.display="none";return}const r=new FileReader();r.onload=()=>{img.src=r.result;img.hidden=false;img.style.display="block"};r.readAsDataURL(f)};
+const tabs=document.querySelectorAll(".tabs button");
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute("aria-pressed",x===b));[...grid.children].forEach(i=>i.hidden=b.dataset.f!=="all"&&i.dataset.c!==b.dataset.f);const em=document.getElementById("empty");em.hidden=[...grid.children].some(i=>!i.hidden);em.innerHTML=b.dataset.f==="custom"?'Want a cake made your way? <a href="#build">Design it here</a>.':"Topper cakes coming soon."});
+const order=[];
+const waLink=text=>"https://wa.me/916260434338?text="+encodeURIComponent(text);
+document.querySelectorAll(".wa-order").forEach(a=>a.addEventListener("click",()=>{a.href=waLink(order.length?"Hello Moni’s Delight, I want to order:\n"+order.map((x,i)=>`${i+1}. ${x}`).join("\n")+`\nTotal: ₹${t}`:"Hello Moni’s Delight, I want to order a cake.")}));
+document.getElementById("waBook").addEventListener("click",ev=>{ev.currentTarget.href=waLink(`Hello Moni’s Delight, I want to book a custom cake.\nFlavour: ${fl.selectedOptions[0].text}\nSize: ${sz.selectedOptions[0].text}\nEstimated price: ${document.getElementById("est").textContent}`)});
+</script>
+</body>
+</html>
