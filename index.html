@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monu’s Delight</title>
-<meta name="claude:search" content="An online ordering style website for a bakery called Monu’s Delight. Visitors filter regular, topper and customized cakes by category, add items to a cart, see the total and estimate the price of a custom cake with a reference photo preview. Clean card-based layout with a floating order bar.">
+<meta name="claude:search" content="An online ordering style website for a bakery called Monu’s Delight. Visitors filter regular, topper and customized cakes by category, add items to a cart, see the total and estimate the price of a custom cake with a reference photo preview. Clean card-based layout with a frosted-glass cakes section over a blurred cake photo, a featured cake in a circle, and a floating order bar.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--bg:#faf7f4;--card:#fff;--ink:#2b1b17;--soft:#7d6a64;--line:#ece3dd;--accent:#8c2f45;--on:#fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -32,8 +32,8 @@ h2{font-size:2rem;margin:56px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
 .item[hidden]{display:none}
-.pic{height:160px;border-radius:14px;display:grid;place-items:center;overflow:hidden;font-size:4.6rem;background:color-mix(in srgb,var(--accent) 12%,var(--card))}.pic[role=button]{cursor:zoom-in}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic{aspect-ratio:1 / 1;border-radius:14px;display:grid;place-items:center;overflow:hidden;font-size:4.6rem;background:color-mix(in srgb,var(--accent) 12%,var(--card))}.pic[role=button]{cursor:zoom-in}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .item b{display:block;margin:12px 4px 0}
 .item small{display:block;margin:0 4px;color:var(--soft)}
 .item.sizing{position:relative;z-index:30}
@@ -42,11 +42,16 @@ h2{font-size:2rem;margin:56px 0 16px}
 .size-list{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:140px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--accent);border-radius:10px}
 .size-list[hidden]{display:none}
 .size .size-list button{display:block;width:100%;text-align:left;background:transparent;color:inherit;border-radius:0;padding:8px 12px}
+/* Theme cakes: size (left) + flavour (right) side by side */
+.kanha-opts{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 4px 0}
+.kanha-opts .size{position:static;margin:0}
+.kanha-opts .size-btn{display:flex;align-items:center;justify-content:center;height:100%;padding:8px 6px;font-size:.8rem;line-height:1.25;white-space:normal;text-align:center}
+.kanha-opts .size-list{left:0;right:0}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 2px;font-weight:700}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:56px 0 130px}
 .info div{border-top:2px solid var(--ink);padding-top:14px;color:var(--soft)}
 .info b{display:block;color:var(--ink)}
-.cart{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94%,520px);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cart{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(94%,520px);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cart[hidden]{display:none}
 .item{transition:transform .2s,box-shadow .2s}.item:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px var(--accent)}
 .foot{margin:48px 0 110px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
@@ -89,19 +94,94 @@ h2{font-size:2rem;margin:56px 0 16px}
 .gallery-close{position:absolute;top:18px;right:18px;padding:9px 14px}
 .gallery-count{font-size:.9rem;opacity:.9}
 #empty a{color:var(--accent);font-weight:700}
+
+/* ---- glass cakes section ---- */
+.stage{position:relative;margin:48px 0 0;padding:clamp(14px,3vw,28px);--rose:#f4a6b7;--rose-ink:#2b0f16}
+.stage-bg{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:#231a18;z-index:0}
+.stage-bg img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(34px) saturate(1.25);transition:opacity .35s}
+.stage-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(24,12,9,.55),rgba(24,12,9,.35) 55%,rgba(24,12,9,.6))}
+.glass{position:relative;z-index:1;border-radius:30px;padding:clamp(20px,4vw,44px);color:#fff;background:rgba(30,18,16,.55);border:1px solid rgba(255,255,255,.38);box-shadow:0 24px 60px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4)}}
+.glass h2{margin:0 0 14px;font-size:clamp(2rem,5vw,3.2rem);max-width:12ch;color:#fff}
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.f-copy p{color:rgba(255,255,255,.88);max-width:38ch;margin-bottom:22px}
+.glass .btn,.glass .row button,.glass .f-cta{background:var(--rose);color:var(--rose-ink)}
+.f-meta{display:block;margin-top:10px;font-size:.88rem;color:rgba(255,255,255,.8)}
+.picks{margin-top:26px}
+.picks h3{font:700 1rem "Plus Jakarta Sans",sans-serif;margin-bottom:10px}
+.pick-row{display:flex;gap:12px;flex-wrap:wrap}
+.pick{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;color:#2b1b17;border-radius:16px;padding:8px 14px 8px 8px;min-width:0;flex:1 1 150px;max-width:230px}
+.pick img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.pick b{display:block;font-size:.88rem;line-height:1.25}
+.pick span{font-size:.78rem;color:#8c2f45;font-weight:700}
+.plate-wrap{position:relative;width:min(100%,420px);aspect-ratio:1;margin:auto}
+.plate-wrap::before{content:"";position:absolute;width:62%;aspect-ratio:1;right:-3%;bottom:-5%;border-radius:50%;background:var(--rose)}
+.plate-wrap::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+.plate{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;padding:7px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);z-index:1}
+.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 35%;display:block;transition:opacity .3s}
+.f-ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:30px}
+.f-ctrl .arrow{width:38px;height:38px;padding:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5);font-size:1.2rem;line-height:1}
+.f-dots{display:flex;gap:8px}
+.f-dots button{position:relative;padding:0;width:9px;height:9px;border-radius:99px;background:rgba(255,255,255,.5)}
+.f-dots button::before{content:"";position:absolute;inset:-10px -3px}
+.f-dots button[aria-current="true"]{width:26px;background:#fff}
+.glass button:focus-visible,.glass a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.glass .tabs button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.glass .tabs button[aria-pressed="true"]{background:#fff;color:#2b1b17}
+.glass .item{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);color:#fff}
+.glass .item:hover{box-shadow:0 18px 32px -18px rgba(0,0,0,.6)}
+.glass .pic{background:rgba(255,255,255,.12)}
+.glass .size .size-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.glass .size-list{background:#2b1b17;color:#fff;border-color:var(--rose)}
+.glass #empty,.glass #empty a{color:#fff}
+.glass #empty a{text-decoration:underline}
+@media(max-width:760px){.feature{grid-template-columns:1fr}.plate-wrap{width:min(78%,340px);order:-1;margin:8px auto 18px}}
+@media(prefers-reduced-motion:reduce){.stage-bg img,.plate img{transition:none}}
+.glass .builder{background:transparent;border:0;padding:0;border-radius:0}
+.glass .builder select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.glass .builder select option{color:#2b1b17}
+.glass .bsz-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.42)}
+.glass .bsz-list{background:#2b1b17;color:#fff;border-color:var(--rose)}
+.glass .bsz-list button[aria-selected=true]{background:rgba(244,166,183,.28)}
+.glass .price{color:var(--rose)}
+.glass .builder input[type=file]{color:#fff}
+.glass #prev{border:2px solid rgba(255,255,255,.6)}
+.glass .builder{align-items:start;gap:22px 20px}
+.glass .builder .lbl,.glass .builder>div:nth-child(3){font-weight:700}
+.glass .builder .lbl{display:block;margin-bottom:8px}
+.glass .bsz{margin-top:0}
+.glass .bsz-btn{align-items:center;padding:14px 16px;border-radius:14px;font-weight:600;transition:border-color .2s,background .2s}
+.glass .bsz-btn:hover{background:rgba(255,255,255,.24)}
+.glass .bsz-btn[aria-expanded=true]{border-color:var(--rose);background:rgba(255,255,255,.26)}
+.glass .bsz-btn span:last-child{transition:transform .2s}
+.glass .bsz-btn[aria-expanded=true] span:last-child{transform:rotate(180deg)}
+.glass .bsz-list{top:calc(100% + 8px);bottom:auto;max-height:264px;padding:6px;border-radius:16px;box-shadow:0 22px 44px -12px rgba(0,0,0,.6);scrollbar-width:thin}
+.glass .bsz-list button{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 12px;border-radius:10px}
+.glass .bsz-list button small{color:var(--rose);font-weight:700;font-size:.85rem}
+.glass .bsz-list button:hover{background:rgba(255,255,255,.14)}
+.glass .bsz-list button[aria-selected=true]{background:rgba(244,166,183,.3)}
+.glass .builder .price{line-height:1.15;margin-top:4px}
+.glass .builder input[type=file]::file-selector-button{background:var(--rose);color:var(--rose-ink);border:0;border-radius:10px;padding:9px 16px;margin-right:12px;font:700 .88rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Monu’s Delight</div><a class="btn" href="#menu">Order now</a></div></nav>
 <div class="wrap">
 <header class="hero"><img class="slide on init" src="images/hero-fairy.jpg" alt="Purple fairy cake with butterfly wings" style="object-position:50% 30%" decoding="async"><img class="slide" src="images/hero-butterfly.jpg" alt="Blue butterfly fairy cake" style="object-position:50% 30%" loading="lazy" decoding="async"><img class="slide" src="images/hero-pokemon.jpg" alt="Pokemon theme cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-cars.jpg" alt="Cars theme birthday cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-tomjerry.jpg" alt="Tom and Jerry bento cake" style="object-position:50% 55%" loading="lazy" decoding="async"><img class="slide" src="images/hero-beauty.jpg" alt="Beauty queen makeup cake" style="object-position:50% 30%" loading="lazy" decoding="async"><div><h1>Fresh from our oven to your table</h1><p>Cakes baked every morning. Pick your favourites and call to order.</p><a class="btn" href="#menu">Browse the menu</a></div><div class="dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button></div></header>
-<h2 id="menu">Our menu</h2>
-<div class="tabs"><button data-f="all" aria-pressed="true">All</button><button data-f="cake" aria-pressed="false">Cakes</button><button data-f="topper" aria-pressed="false">Topper Cakes</button><button data-f="custom" aria-pressed="false">Customized Cakes</button></div>
+<section class="stage"><div class="stage-bg" aria-hidden="true"><img id="stageBg" alt=""></div><div class="glass">
+<div class="feature">
+<div class="f-copy"><h2 id="menu">Cakes made for your celebration</h2><p>Tap a cake to see it up close, then add it to your order. Pick the size and flavour on each card below.</p><button type="button" class="f-cta" id="fAdd">Add to order</button><span class="f-meta" id="fMeta"></span>
+<div class="picks"><h3>More cakes to try</h3><div class="pick-row" id="picks"></div></div></div>
+<div class="plate-wrap"><div class="plate"><img id="fImg" alt="Chocolate Truffle Cake"></div></div>
+</div>
+<div class="f-ctrl"><button type="button" class="arrow" id="fPrev" aria-label="Previous cake">‹</button><div class="f-dots" id="fDots"></div><button type="button" class="arrow" id="fNext" aria-label="Next cake">›</button></div>
+<div class="tabs" style="margin-top:34px"><button data-f="all" aria-pressed="true">All</button><button data-f="cake" aria-pressed="false">Cakes</button><button data-f="topper" aria-pressed="false">Topper Cakes</button><button data-f="custom" aria-pressed="false">Customized Cakes</button></div>
 <div class="grid" id="grid"></div>
 <p id="empty" hidden></p>
-<h2 id="build">Build your own cake</h2>
-<div class="builder"><label>Flavour<select id="fl"><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmali</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></label><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div>
-<div class="info"><div><b>Visit</b>Your shop address here</div><div><b>Hours</b>Daily, 9 am to 9 pm</div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
+</div></section>
+<section class="stage"><div class="stage-bg" aria-hidden="true"><img id="buildBg" alt=""></div><div class="glass"><h2 id="build">Build your own cake</h2>
+<div class="builder"><div class="fld"><span class="lbl">Flavour</span><select id="fl" hidden><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmalai</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></div><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div></div></section>
+<div class="info"><div><b>Visit</b>Shanti Nagar, Bagbahara, Ward No. 02, House No. 538, Chhattisgarh, 493449</div><div><b>Hours</b>Daily, 9 am to 9 pm</div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
 <footer class="foot"><a class="ig" href="https://www.instagram.com/_moni_cake__/" target="_blank" rel="noopener" aria-label="Instagram @_moni_cake__"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Follow us on Instagram <b>@_moni_cake__</b></span></a><small>© Monu’s Delight</small></footer>
 </div>
 <div class="cart" id="cart" hidden aria-live="polite"><span id="sum"></span><span><button id="clear">Clear</button> <a class="btn wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to order</a></span></div>
@@ -118,17 +198,87 @@ h2{font-size:2rem;margin:56px 0 16px}
     <small>Swipe left or right to view next photo</small>
   </div>
 </div>
+<script></script>
 <script>
 (function(){var sl=[].slice.call(document.querySelectorAll(".hero .slide")),dt=[].slice.call(document.querySelectorAll(".hero .dots button")),cur=0,t;if(sl.length<2)return;
 function go(n){if(n===cur)return;sl.forEach(function(x){x.classList.remove("prev")});sl[cur].classList.remove("on","init");sl[cur].classList.add("prev");cur=n;sl[cur].classList.add("on");dt.forEach(function(d,i){d.setAttribute("aria-current",i===cur?"true":"false")})}
 function start(){clearInterval(t);t=setInterval(function(){go((cur+1)%sl.length)},4500)}
 dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);start()})});start()})();
 
-const items=[["cake","🍫","Chocolate Truffle Cake","Starting at ₹650 · Minimum 500 g",650,"images/cake-1.jpg",["images/cake-1.jpg","images/cake-2.jpg"]],["cake","🍰","RedValvet Cake","₹450 · Minimum 500 g",450,"images/cake-8.jpg"],["custom","🫐","Blue Berry Cake","₹350 · Minimum 500 g",350,"images/cake-9.jpg"],["cake","🍓","Fresh Fruit Cake","",400,"images/cake-3.jpg"],["cake","🎂","Rainbow KitKat Gems Cake","500 g · Starting at ₹500",500,'images/cake-4.jpg'],["cake","🎂","Rasmalai Cake","₹450 · Minimum 500 g",450,"images/cake-5.jpg"],["cake","🎂","Black Forest Cake","Starting at ₹400 · 500 g to 20 kg",400,"images/cake-6.jpg",null,true],["cake","🎂","Motichoor Cake","Starting at ₹500 · 500 g to 20 kg",500,"images/cake-7.jpg"]];
+/* ---- Bike Theame Cake flavour setup ----
+   Only the 7 SPECIAL flavours have their own price. Every other flavour is 450.
+   To add a new flavour later, add ["Name", price] to NEW_FLAVOURS below. */
+const DEFAULT_FLAVOUR_PRICE=450;
+const OTHER_FLAVOURS=["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"];
+const SPECIAL_FLAVOURS=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
+const NEW_FLAVOURS=[];
+const BIKE_FLAVOURS=[...OTHER_FLAVOURS.map(n=>[n,DEFAULT_FLAVOUR_PRICE]),...SPECIAL_FLAVOURS,...NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||DEFAULT_FLAVOUR_PRICE])];
+/* ---- K-POP Theame Cake flavour setup (starts at 750 g) ----
+   Only the 7 KPOP_SPECIAL flavours have their own price. Every other flavour uses KPOP_DEFAULT_PRICE.
+   To add a new flavour later, add ["Name", price] to KPOP_NEW_FLAVOURS below. */
+const KPOP_DEFAULT_PRICE=650;
+const KPOP_OTHER=["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"];
+const KPOP_SPECIAL=[["Butter Scotch",650],["Chocolate Truffle",1050],["Rasmalai",750],["Red Velvet",750],["Black Forest",700],["White Forest",700],["Fresh Fruit",700]];
+const KPOP_NEW_FLAVOURS=[];
+const KPOP_FLAVOURS=[...KPOP_OTHER.map(n=>[n,KPOP_DEFAULT_PRICE]),...KPOP_SPECIAL,...KPOP_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||KPOP_DEFAULT_PRICE])];
+/* ---- Krishna Theame Cake flavour setup ----
+   Only the 7 KRISHNA_SPECIAL flavours have their own price. Every other flavour is 450.
+   To add a new flavour later, add ["Name", price] to KRISHNA_NEW_FLAVOURS below. */
+const KRISHNA_DEFAULT_PRICE=450;
+const KRISHNA_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
+const KRISHNA_NEW_FLAVOURS=[];
+const KRISHNA_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,KRISHNA_DEFAULT_PRICE]),...KRISHNA_SPECIAL,...KRISHNA_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||KRISHNA_DEFAULT_PRICE])];
+/* ---- Butterfly Theame Cake flavour setup ----
+   Only the 7 BFLY_SPECIAL flavours have their own price. Every other flavour is 450.
+   To add a new flavour later, add ["Name", price] to BFLY_NEW_FLAVOURS below. */
+const BFLY_DEFAULT_PRICE=450;
+const BFLY_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
+const BFLY_NEW_FLAVOURS=[];
+const BFLY_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,BFLY_DEFAULT_PRICE]),...BFLY_SPECIAL,...BFLY_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||BFLY_DEFAULT_PRICE])];
+/* ---- Milasha Theame Cake flavour setup (starts at 750 g) ----
+   Only the 7 MILASHA_SPECIAL flavours have their own price. Every other flavour uses MILASHA_DEFAULT_PRICE.
+   To add a new flavour later, add ["Name", price] to MILASHA_NEW_FLAVOURS below. */
+const MILASHA_DEFAULT_PRICE=650;
+const MILASHA_SPECIAL=[["Butter Scotch",650],["Chocolate Truffle",1050],["Rasmalai",750],["Red Velvet",750],["Black Forest",700],["White Forest",700],["Fresh Fruit",700]];
+const MILASHA_NEW_FLAVOURS=[];
+const MILASHA_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,MILASHA_DEFAULT_PRICE]),...MILASHA_SPECIAL,...MILASHA_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||MILASHA_DEFAULT_PRICE])];
+/* ---- Name Cake / Rainbow Sprinkle Cake / Birthday Cake flavour setup (500 g to 20 kg) ----
+   Only the 7 *_SPECIAL flavours have their own price. Every other flavour is 450.
+   To add a new flavour later, add ["Name", price] to that cake's *_NEW_FLAVOURS list below. */
+const NAMECAKE_NEW_FLAVOURS=[],RAINBOW_NEW_FLAVOURS=[],BDAY_NEW_FLAVOURS=[];
+const mkFlavours=(special,extra)=>[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,450]),...special,...extra.map(f=>[f[0],Number(f[1])||450])];
+const NAMECAKE_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",650],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
+const RAINBOW_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
+const BDAY_SPECIAL=[["Butter Scotch",400],["Chocolate Truffle",650],["Rasmalai",450],["Red Velvet",450],["Black Forest",400],["White Forest",400],["Fresh Fruit",400]];
+const NAMECAKE_FLAVOURS=mkFlavours(NAMECAKE_SPECIAL,NAMECAKE_NEW_FLAVOURS),RAINBOW_FLAVOURS=mkFlavours(RAINBOW_SPECIAL,RAINBOW_NEW_FLAVOURS),BDAY_FLAVOURS=mkFlavours(BDAY_SPECIAL,BDAY_NEW_FLAVOURS);
+/* ---- Tom and Jerry Bento Cake (fixed 200 g) ----
+   Only the flavours listed in BENTO_FLAVOURS are offered, each with its own price.
+   To add a new flavour later, add ["Name", price] to BENTO_NEW_FLAVOURS below. */
+const BENTO_WEIGHT="200 g";
+const BENTO_NEW_FLAVOURS=[];
+const BENTO_FLAVOURS=[["Strawberry",200],["Pineapple",200],...BENTO_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||200])];
+function addBento(el,set,flavours,weight){const row=el.querySelector(".row"),opts=document.createElement("div");opts.className="kanha-opts";el.insertBefore(opts,row);
+const w=document.createElement("div");w.className="size";w.innerHTML='<button type="button" class="size-btn" disabled style="opacity:.8;cursor:default">Size: '+weight+'</button>';
+const box=document.createElement("div");box.className="size";box.innerHTML='<button type="button" class="size-btn" aria-expanded="false"></button><div class="size-list" hidden></div>';
+const btn=box.firstChild,list=box.lastChild;let fl=flavours[0];
+flavours.forEach(f=>{const o=document.createElement("button");o.type="button";o.textContent=f[0]+" · ₹"+f[1];o.onclick=()=>{fl=f;closeSizes();update()};list.append(o)});
+btn.onclick=ev=>{ev.stopPropagation();const open=list.hidden;closeSizes();list.hidden=!open;btn.setAttribute("aria-expanded",open);el.classList.toggle("sizing",open)};
+list.onclick=ev=>ev.stopPropagation();
+function update(){btn.textContent="Flavour: "+fl[0]+" ▾";el.dataset.flavour=fl[0]+" flavour";row.querySelector(".amt").textContent="₹"+fl[1];set(fl[1])}
+opts.append(w,box);update()}
+const items=[["cake","🍫","Chocolate Truffle Cake","Starting at ₹650 · Minimum 500 g",650,"images/cake-1.jpg",["images/cake-1.jpg","images/cake-2.jpg"]],["cake","🍰","RedValvet Cake","₹450 · Minimum 500 g",450,"images/cake-8.jpg"],["custom","🫐","Blue Berry Cake","₹350 · Minimum 500 g",350,"images/cake-9.jpg"],["cake","🍓","Fresh Fruit Cake","",400,"images/cake-3.jpg"],["cake","🎂","Rainbow KitKat Gems Cake","500 g · Starting at ₹500",500,"images/cake-4.jpg"],["cake","🎂","Rasmalai Cake","₹450 · Minimum 500 g",450,"images/cake-5.jpg"],["cake","🎂","Black Forest Cake","Starting at ₹400 · 500 g to 20 kg",400,"images/cake-6.jpg",null,true],["topper","🦚","Kanaha Theam Cake","Starting at ₹650 · 750 g to 20 kg",650,"images/cake-kanha.jpg"],["topper","⚡","Pokemon Theme Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-pokemon.jpg"],["topper","🦋","Butterfly Doll Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-butterfly-doll-cake.jpg"],["topper","🚗","BMW Theam Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-bmw-theam-cake.jpg"],["topper","🧚","Fary Theam Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-fary-theam-cake.jpg"],["topper","🕷️","Spinderman Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-spinderman-theame-cake.jpg"],["topper","👶","Babyboy Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-babyboy-theame-cake.jpg"],["topper","👔","Babyboss Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-babyboss-theame-cake.jpg"],["topper","👑","Beautyqueen Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-beautyqueen-theame-cake.jpg"],["topper","💄","Makeup Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-makeup-theame-cake.jpg"],["topper","🏍️","Bike Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-bike-theame-cake.jpg"],["topper","🎤","K-POP Theame Cake","Starting at ₹650 · 750 g to 20 kg",650,"images/cake-kpop-theame-cake.jpg"],["topper","🪷","Krishna Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-krishna-theame-cake.jpg"],["topper","🦋","Butterfly Theame Cake","Starting at ₹450 · 500 g to 20 kg",450,"images/cake-butterfly-theame-cake.jpg"],["topper","👸","Milasha Theame Cake","Starting at ₹650 · 750 g to 20 kg",650,"images/cake-milasha-theame-cake.jpg"],["topper","🐭","Tom and Jerry Bento Cake","₹200 · 200 g",200,"images/cake-tomandjerry-bento-cake.jpg"],["cake","🎂","Motichoor Cake","Starting at ₹500 · 500 g to 20 kg",500,"images/cake-7.jpg"],["cake","🏷️","Name Cake","Starting at ₹350 · 500 g to 20 kg",350,"images/cake-name-cake.jpg"],["cake","🌈","Rainbow Sprinkle Cake","Starting at ₹350 · 500 g to 20 kg",350,"images/cake-rainbow-sprinkle-cake.jpg"],["cake","🎉","Birthday Cake","Starting at ₹350 · 500 g to 20 kg",350,"images/cake-birthday-cake.jpg"]];
 const grid=document.getElementById("grid");let n=0,t=0;
-items.forEach(([c,e,name,d,p,img,gallery,sizes])=>{if(!gallery&&img)gallery=[img];const el=document.createElement("div");el.className="item";el.dataset.c=c;el.innerHTML=`<div class="pic" ${gallery?'role="button" tabindex="0" aria-label="View photos of '+name+'"':''}>${img?`<img src="${img}" alt="${name}">`:e}</div><b>${name}</b><div class="row"><span class="amt">₹${p}</span><button aria-label="Add ${name}">Add</button></div>`;let price=p;if(c!=="pastry")addSizes(el,p,v=>price=v);el.querySelector(".row button").onclick=()=>{n++;t+=price;const b=el.querySelector(".size-btn");order.push(`${name} (${b?b.textContent.replace("Size: ","").replace(" ▾",""):"500 g"}) - ₹${price}${img&&location.protocol.startsWith("http")?"\nPhoto: "+new URL(img,location.href).href:""}`);show()};if(gallery){const open=()=>openGallery(gallery,name);const pic=el.querySelector(".pic");pic.onclick=open;pic.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}grid.append(el)});
+items.forEach(([c,e,name,d,p,img,gallery,sizes])=>{if(!gallery&&img)gallery=[img];const el=document.createElement("div");el.className="item";el.dataset.c=c;el.innerHTML=`<div class="pic" ${gallery?'role="button" tabindex="0" aria-label="View photos of '+name+'"':''}>${img?`<img src="${img}" alt="${name}">`:e}</div><b>${name}</b><div class="row"><span class="amt">₹${p}</span><button aria-label="Add ${name}">Add</button></div>`;let price=p;if(name==="Kanaha Theam Cake")addKanha(el,v=>price=v);else if(name==="Beautyqueen Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Makeup Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Babyboss Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Babyboy Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Spinderman Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Fary Theam Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",450],["Chocolate Truffle",800],["Rasmalai",600],["Red Velvet",550],["Black Forest",550],["White Forest",550],["Fresh Fruit",550]]});else if(name==="BMW Theam Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Butterfly Doll Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]]});else if(name==="Pokemon Theme Cake")addKanha(el,v=>price=v,{min:500,flavours:[["Vanilla",450],["Strawberry",450],["Pineapple",450],["Blueberry",450],["Mango",450],["Coffee",450],["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",550],["Fresh Fruit",500]]});else if(name==="Bike Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:BIKE_FLAVOURS});else if(name==="K-POP Theame Cake")addKanha(el,v=>price=v,{min:750,flavours:KPOP_FLAVOURS});else if(name==="Krishna Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:KRISHNA_FLAVOURS});else if(name==="Butterfly Theame Cake")addKanha(el,v=>price=v,{min:500,flavours:BFLY_FLAVOURS});else if(name==="Milasha Theame Cake")addKanha(el,v=>price=v,{min:750,flavours:MILASHA_FLAVOURS});else if(name==="Name Cake")addKanha(el,v=>price=v,{min:500,flavours:NAMECAKE_FLAVOURS});else if(name==="Rainbow Sprinkle Cake")addKanha(el,v=>price=v,{min:500,flavours:RAINBOW_FLAVOURS});else if(name==="Birthday Cake")addKanha(el,v=>price=v,{min:500,flavours:BDAY_FLAVOURS});else if(name==="Tom and Jerry Bento Cake")addBento(el,v=>price=v,BENTO_FLAVOURS,BENTO_WEIGHT);else if(c!=="pastry")addSizes(el,p,v=>price=v);el.querySelector(".row button").onclick=()=>{n++;t+=price;const b=el.querySelector(".size-btn");order.push(`${name}${el.dataset.flavour?", "+el.dataset.flavour:""} (${b?b.textContent.replace("Size: ","").replace(" ▾",""):"500 g"}) - ₹${price}${img&&!img.startsWith("data:")&&location.protocol.startsWith("http")?"\nPhoto: "+new URL(img,location.href).href:""}`);show()};if(gallery){const open=()=>openGallery(gallery,name);const pic=el.querySelector(".pic");pic.onclick=open;pic.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}}}grid.append(el)});
 
 function addSizes(el,base,set){const box=document.createElement("div");box.className="size";box.innerHTML='<button type="button" class="size-btn" aria-expanded="false">Size: 500 g ▾</button><div class="size-list" hidden></div>';const btn=box.firstChild,list=box.lastChild,row=el.querySelector(".row");for(let k=1;k<=40;k++){const label=k===1?"500 g":k/2+" kg",cost=base*k,o=document.createElement("button");o.type="button";o.textContent=`${label} · ₹${cost}`;o.onclick=()=>{set(cost);btn.textContent=`Size: ${label} ▾`;row.querySelector(".amt").textContent="₹"+cost;closeSizes()};list.append(o)}btn.onclick=ev=>{ev.stopPropagation();const open=list.hidden;closeSizes();list.hidden=!open;btn.setAttribute("aria-expanded",open);el.classList.toggle("sizing",open)};list.onclick=ev=>ev.stopPropagation();el.insertBefore(box,row)}
+function addKanha(el,set,cfg){cfg=cfg||{};const flavours=cfg.flavours||[["Vanilla",650],["Strawberry",650],["Pineapple",650],["Blueberry",650],["Mango",650],["Coffee",650],["Butter Scotch",650],["Fresh Fruit",700],["Rasmalai",750],["Chocolate Truffle",1050],["Red Velvet",750],["Black Forest",700],["White Forest",700]],mn=cfg.min||750,sizes=[mn];for(let g=1000;g<=20000;g+=500)sizes.push(g);let fl=flavours[0],gm=mn;const row=el.querySelector(".row");const opts=document.createElement("div");opts.className="kanha-opts";el.insertBefore(opts,row);{const pc=el.querySelector(".pic");pc.style.height="auto";pc.style.aspectRatio="1 / 1";const im=pc.querySelector("img");im.style.objectFit="cover";im.style.objectPosition="50% 35%"}
+const label=g=>g<1000?g+" g":g/1000+" kg",cost=(base,g)=>Math.round(base*g/mn);
+function menu(title,options,text,pick){const box=document.createElement("div");box.className="size";box.innerHTML='<button type="button" class="size-btn" aria-expanded="false"></button><div class="size-list" hidden></div>';const btn=box.firstChild,list=box.lastChild;btn.textContent=title;options.forEach(v=>{const o=document.createElement("button");o.type="button";o.onclick=()=>{pick(v);closeSizes();update()};list.append(o)});btn.onclick=ev=>{ev.stopPropagation();const open=list.hidden;closeSizes();list.hidden=!open;btn.setAttribute("aria-expanded",open);el.classList.toggle("sizing",open)};list.onclick=ev=>ev.stopPropagation();opts.append(box);return()=>{[...list.children].forEach((o,i)=>o.textContent=text(options[i]))}}
+const sizeText=menu("",sizes,g=>label(g)+" · ₹"+cost(fl[1],g),g=>gm=g);
+const flText=menu("",flavours,f=>f[0]+" · ₹"+cost(f[1],gm),f=>fl=f);
+const btns=el.querySelectorAll(".size-btn");
+function update(){btns[0].textContent="Size: "+label(gm)+" ▾";btns[1].textContent="Flavour: "+fl[0]+" ▾";el.dataset.flavour=fl[0]==="Default"?"":fl[0]+" flavour";row.querySelector(".amt").textContent="₹"+cost(fl[1],gm);sizeText();flText();set(cost(fl[1],gm))}
+update()}
 function closeSizes(){document.querySelectorAll(".bsz-list").forEach(l=>{l.hidden=true;l.previousSibling.setAttribute("aria-expanded","false")});document.querySelectorAll(".size-list").forEach(l=>{l.hidden=true;l.previousSibling.setAttribute("aria-expanded","false");l.closest(".item").classList.remove("sizing")})}
 document.addEventListener("click",closeSizes);
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")closeSizes()});
@@ -177,6 +327,28 @@ waBook.addEventListener("click",async ev=>{
     alert("Is browser mein image direct share support nahi hai. WhatsApp chat khulne par attachment (📎) par click karke wahi reference image manually select kar dein. Cake details message mein ready hain.");
   }
 });
+
+(()=>{
+const idx=[0,1,6,8,9,3],sel=idx.map(i=>items[i]);let cur=0;
+const bg=document.getElementById("stageBg"),im=document.getElementById("fImg"),meta=document.getElementById("fMeta"),picks=document.getElementById("picks"),dots=document.getElementById("fDots");
+sel.forEach((_,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Show cake "+(i+1));d.onclick=()=>go(i);dots.append(d)});
+function go(i){cur=(i+sel.length)%sel.length;const it=sel[cur],name=it[2],img=it[5];
+bg.src=img;im.src=img;im.alt=name;
+meta.textContent=name+" · from ₹"+it[4];
+[...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===cur));
+picks.innerHTML="";
+[1,2].forEach(o=>{const j=(cur+o)%sel.length,c=sel[j];const b=document.createElement("button");b.type="button";b.className="pick";b.innerHTML='<img src="'+c[5]+'" alt=""><span><b>'+c[2]+'</b><span>View</span></span>';b.onclick=()=>go(j);picks.append(b)})}
+document.getElementById("fPrev").onclick=()=>go(cur-1);
+document.getElementById("fNext").onclick=()=>go(cur+1);
+document.getElementById("fAdd").onclick=()=>{const card=grid.children[idx[cur]];if(card)card.querySelector(".row button").click()};
+go(0)})();
+document.getElementById("buildBg").src="images/cake-fary-theam-cake.jpg";
+(()=>{const f=document.getElementById("fl"),box=document.createElement("div");box.className="bsz";box.innerHTML='<button type="button" class="bsz-btn" aria-haspopup="listbox" aria-expanded="false"></button><div class="bsz-list" role="listbox" hidden></div>';const btn=box.firstChild,list=box.lastChild;f.after(box);
+const label=()=>{btn.innerHTML=`<span>${f.selectedOptions[0].text}</span><span>▾</span>`;[...list.children].forEach((b,i)=>b.setAttribute("aria-selected",i===f.selectedIndex))};
+const close=()=>{list.hidden=true;btn.setAttribute("aria-expanded","false")};
+[...f.options].forEach((op,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.innerHTML=`<span>${op.text}</span><small>₹${op.value}</small>`;b.onclick=e=>{e.stopPropagation();f.selectedIndex=i;f.dispatchEvent(new Event("change"));label();close();btn.focus()};list.append(b)});
+btn.onclick=e=>{e.stopPropagation();const wasHidden=list.hidden;closeSizes();if(wasHidden){list.hidden=false;btn.setAttribute("aria-expanded","true");const cur=list.querySelector("[aria-selected=true]");list.scrollTop=cur?Math.max(0,cur.offsetTop-list.offsetTop-6):0;list.scrollIntoView({block:"nearest",behavior:"smooth"})}else close()};
+list.onclick=e=>e.stopPropagation();document.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});label()})();
 </script>
 </body>
 </html>
