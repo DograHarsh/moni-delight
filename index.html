@@ -162,13 +162,38 @@ h2{font-size:2rem;margin:56px 0 16px}
 .glass .bsz-list button[aria-selected=true]{background:rgba(244,166,183,.3)}
 .glass .builder .price{line-height:1.15;margin-top:4px}
 .glass .builder input[type=file]::file-selector-button{background:var(--rose);color:var(--rose-ink);border:0;border-radius:10px;padding:9px 16px;margin-right:12px;font:700 .88rem "Plus Jakarta Sans",sans-serif;cursor:pointer}
+
+/* Cakes: always 2 per row */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+.grid{gap:10px}
+.item{padding:8px;border-radius:16px}
+.item .pic{border-radius:11px}
+.item b{margin:8px 2px 0;font-size:.86rem;line-height:1.25}
+.kanha-opts{grid-template-columns:1fr 1fr;gap:5px;margin:8px 2px 0}
+.kanha-opts .size-btn,.size .size-btn{padding:6px 2px;font-size:.62rem;line-height:1.2;min-height:40px}
+.kanha-opts .size-list,.kanha-opts .bsz-list{font-size:.78rem}
+.row{padding:8px 2px 0;gap:6px}
+.row .amt{font-size:.92rem}
+.row button{padding:7px 12px;font-size:.8rem}
+.item:hover{transform:none}
+}
+@media(max-width:700px){
+.wrap{padding:0 8px}
+.stage{padding:6px;margin-top:32px}
+.glass{padding:14px 10px;border-radius:24px}
+.stage-bg{border-radius:28px}
+.grid{gap:8px}
+}
+.size-list.up{top:auto!important;bottom:calc(100% + 4px)!important}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><div class="logo">Monu’s Delight</div><a class="btn" href="#menu">Order now</a></div></nav>
 <div class="wrap">
 <header class="hero"><img class="slide on init" src="images/hero-fairy.jpg" alt="Purple fairy cake with butterfly wings" style="object-position:50% 30%" decoding="async"><img class="slide" src="images/hero-butterfly.jpg" alt="Blue butterfly fairy cake" style="object-position:50% 30%" loading="lazy" decoding="async"><img class="slide" src="images/hero-pokemon.jpg" alt="Pokemon theme cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-cars.jpg" alt="Cars theme birthday cake" style="object-position:50% 35%" loading="lazy" decoding="async"><img class="slide" src="images/hero-tomjerry.jpg" alt="Tom and Jerry bento cake" style="object-position:50% 55%" loading="lazy" decoding="async"><img class="slide" src="images/hero-beauty.jpg" alt="Beauty queen makeup cake" style="object-position:50% 30%" loading="lazy" decoding="async"><div><h1>Fresh from our oven to your table</h1><p>Cakes baked every morning. Pick your favourites and call to order.</p><a class="btn" href="#menu">Browse the menu</a></div><div class="dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2"></button><button type="button" aria-label="Show photo 3"></button><button type="button" aria-label="Show photo 4"></button><button type="button" aria-label="Show photo 5"></button><button type="button" aria-label="Show photo 6"></button></div></header>
-<section class="stage"><div class="stage-bg" aria-hidden="true"><img id="stageBg" alt=""></div><div class="glass">
+<section class="stage" style="z-index:10"><div class="stage-bg" aria-hidden="true"><img id="stageBg" alt=""></div><div class="glass">
 <div class="feature">
 <div class="f-copy"><h2 id="menu">Cakes made for your celebration</h2><p>Tap a cake to see it up close, then add it to your order. Pick the size and flavour on each card below.</p><button type="button" class="f-cta" id="fAdd">Add to order</button><span class="f-meta" id="fMeta"></span>
 <div class="picks"><h3>More cakes to try</h3><div class="pick-row" id="picks"></div></div></div>
@@ -180,7 +205,7 @@ h2{font-size:2rem;margin:56px 0 16px}
 <p id="empty" hidden></p>
 </div></section>
 <section class="stage"><div class="stage-bg" aria-hidden="true"><img id="buildBg" alt=""></div><div class="glass"><h2 id="build">Build your own cake</h2>
-<div class="builder"><div class="fld"><span class="lbl">Flavour</span><select id="fl" hidden><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmalai</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="750">Red velvet</option><option value="400">Fresh fruit</option></select></div><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div></div></section>
+<div class="builder"><div class="fld"><span class="lbl">Flavour</span><select id="fl" hidden><option value="350">Vanila</option><option value="350">Straw Berry</option><option value="350">Pineapple</option><option value="400">BlackForest</option><option value="400">WhiteForest</option><option value="450">Rasmalai</option><option value="400">ButterScotch</option><option value="350">BlueBerry</option><option value="350">Mango</option><option value="400">Coffee</option><option value="650">Chocolate truffle</option><option value="450">Red velvet</option><option value="400">Fresh fruit</option></select></div><div class="fld"><span class="lbl">Size</span><select id="sz" hidden><option value="1" selected>500 g</option><option value="2">1 kg</option><option value="3">1.5 kg</option><option value="4">2 kg</option><option value="5">2.5 kg</option><option value="6">3 kg</option><option value="7">3.5 kg</option><option value="8">4 kg</option><option value="9">4.5 kg</option><option value="10">5 kg</option><option value="11">5.5 kg</option><option value="12">6 kg</option><option value="13">6.5 kg</option><option value="14">7 kg</option><option value="15">7.5 kg</option><option value="16">8 kg</option><option value="17">8.5 kg</option><option value="18">9 kg</option><option value="19">9.5 kg</option><option value="20">10 kg</option><option value="21">10.5 kg</option><option value="22">11 kg</option><option value="23">11.5 kg</option><option value="24">12 kg</option><option value="25">12.5 kg</option><option value="26">13 kg</option><option value="27">13.5 kg</option><option value="28">14 kg</option><option value="29">14.5 kg</option><option value="30">15 kg</option><option value="31">15.5 kg</option><option value="32">16 kg</option><option value="33">16.5 kg</option><option value="34">17 kg</option><option value="35">17.5 kg</option><option value="36">18 kg</option><option value="37">18.5 kg</option><option value="38">19 kg</option><option value="39">19.5 kg</option><option value="40">20 kg</option></select></div><div>Estimated price<div class="price" id="est" aria-live="polite">₹350</div></div><label style="grid-column:1/-1">Reference photo (optional)<input type="file" id="ref" accept="image/*" style="display:block;margin-top:6px;max-width:100%;font:inherit"><img id="prev" alt="Your reference cake" hidden style="display:none;max-width:min(100%,260px);margin-top:12px;border-radius:14px"></label><a class="btn" id="waBook" href="https://wa.me/916260434338" target="_blank" rel="noopener">Call to book</a></div></div></section>
 <div class="info"><div><b>Visit</b>Shanti Nagar, Bagbahara, Ward No. 02, House No. 538, Chhattisgarh, 493449</div><div><b>Hours</b>Daily, 9 am to 9 pm</div><div><b>Call to order</b><a class="wa-order" href="https://wa.me/916260434338" target="_blank" rel="noopener">+91 62604 34338</a></div></div>
 <footer class="foot"><a class="ig" href="https://www.instagram.com/_moni_cake__/" target="_blank" rel="noopener" aria-label="Instagram @_moni_cake__"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Follow us on Instagram <b>@_moni_cake__</b></span></a><small>© Monu’s Delight</small></footer>
 </div>
@@ -227,19 +252,19 @@ const KPOP_FLAVOURS=[...KPOP_OTHER.map(n=>[n,KPOP_DEFAULT_PRICE]),...KPOP_SPECIA
 const KRISHNA_DEFAULT_PRICE=450;
 const KRISHNA_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
 const KRISHNA_NEW_FLAVOURS=[];
-const KRISHNA_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,KRISHNA_DEFAULT_PRICE]),...KRISHNA_SPECIAL,...KRISHNA_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||KRISHNA_DEFAULT_PRICE])];
+const KRISHNA_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,n==="Coffee"?500:KRISHNA_DEFAULT_PRICE]),...KRISHNA_SPECIAL,...KRISHNA_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||KRISHNA_DEFAULT_PRICE])];
 /* ---- Butterfly Theame Cake flavour setup ----
    Only the 7 BFLY_SPECIAL flavours have their own price. Every other flavour is 450.
    To add a new flavour later, add ["Name", price] to BFLY_NEW_FLAVOURS below. */
 const BFLY_DEFAULT_PRICE=450;
 const BFLY_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
 const BFLY_NEW_FLAVOURS=[];
-const BFLY_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,BFLY_DEFAULT_PRICE]),...BFLY_SPECIAL,...BFLY_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||BFLY_DEFAULT_PRICE])];
+const BFLY_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,n==="Coffee"?500:BFLY_DEFAULT_PRICE]),...BFLY_SPECIAL,...BFLY_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||BFLY_DEFAULT_PRICE])];
 /* ---- Milasha Theame Cake flavour setup (starts at 750 g) ----
    Only the 7 MILASHA_SPECIAL flavours have their own price. Every other flavour uses MILASHA_DEFAULT_PRICE.
    To add a new flavour later, add ["Name", price] to MILASHA_NEW_FLAVOURS below. */
 const MILASHA_DEFAULT_PRICE=650;
-const MILASHA_SPECIAL=[["Butter Scotch",650],["Chocolate Truffle",1050],["Rasmalai",750],["Red Velvet",750],["Black Forest",700],["White Forest",700],["Fresh Fruit",700]];
+const MILASHA_SPECIAL=[["Butter Scotch",700],["Chocolate Truffle",1050],["Rasmalai",750],["Red Velvet",750],["Black Forest",700],["White Forest",700],["Fresh Fruit",700]];
 const MILASHA_NEW_FLAVOURS=[];
 const MILASHA_FLAVOURS=[...["Vanilla","Strawberry","Pineapple","Blueberry","Mango","Coffee"].map(n=>[n,MILASHA_DEFAULT_PRICE]),...MILASHA_SPECIAL,...MILASHA_NEW_FLAVOURS.map(f=>[f[0],Number(f[1])||MILASHA_DEFAULT_PRICE])];
 /* ---- Name Cake / Rainbow Sprinkle Cake / Birthday Cake flavour setup (500 g to 20 kg) ----
@@ -250,7 +275,7 @@ const mkFlavours=(special,extra)=>[...["Vanilla","Strawberry","Pineapple","Blueb
 const NAMECAKE_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",650],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
 const RAINBOW_SPECIAL=[["Butter Scotch",500],["Chocolate Truffle",750],["Rasmalai",550],["Red Velvet",550],["Black Forest",500],["White Forest",500],["Fresh Fruit",500]];
 const BDAY_SPECIAL=[["Butter Scotch",400],["Chocolate Truffle",650],["Rasmalai",450],["Red Velvet",450],["Black Forest",400],["White Forest",400],["Fresh Fruit",400]];
-const NAMECAKE_FLAVOURS=mkFlavours(NAMECAKE_SPECIAL,NAMECAKE_NEW_FLAVOURS),RAINBOW_FLAVOURS=mkFlavours(RAINBOW_SPECIAL,RAINBOW_NEW_FLAVOURS),BDAY_FLAVOURS=mkFlavours(BDAY_SPECIAL,BDAY_NEW_FLAVOURS);
+const NAMECAKE_FLAVOURS=[["Red Velvet",450],["White Forest",400],["Vanilla",350],["Strawberry",350],["Pineapple",350],["Blueberry",350]],RAINBOW_FLAVOURS=[["Strawberry",350],["Vanilla",350],["Blueberry",350],["Red Velvet",450],["White Forest",400]],BDAY_FLAVOURS=[["Vanilla",350],["Strawberry",350],["Pineapple",350],["Blueberry",350],["Mango",350],["Coffee",400]];
 /* ---- Tom and Jerry Bento Cake (fixed 200 g) ----
    Only the flavours listed in BENTO_FLAVOURS are offered, each with its own price.
    To add a new flavour later, add ["Name", price] to BENTO_NEW_FLAVOURS below. */
@@ -349,6 +374,9 @@ const close=()=>{list.hidden=true;btn.setAttribute("aria-expanded","false")};
 [...f.options].forEach((op,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","option");b.innerHTML=`<span>${op.text}</span><small>₹${op.value}</small>`;b.onclick=e=>{e.stopPropagation();f.selectedIndex=i;f.dispatchEvent(new Event("change"));label();close();btn.focus()};list.append(b)});
 btn.onclick=e=>{e.stopPropagation();const wasHidden=list.hidden;closeSizes();if(wasHidden){list.hidden=false;btn.setAttribute("aria-expanded","true");const cur=list.querySelector("[aria-selected=true]");list.scrollTop=cur?Math.max(0,cur.offsetTop-list.offsetTop-6):0;list.scrollIntoView({block:"nearest",behavior:"smooth"})}else close()};
 list.onclick=e=>e.stopPropagation();document.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});label()})();
+
+/* open flavour/size lists upward when they would be hidden behind the next section */
+(()=>{const fix=l=>{if(l.hidden)return;l.classList.remove("up");const g=l.closest(".glass");if(!g)return;const r=l.getBoundingClientRect(),gb=g.getBoundingClientRect().bottom;if(r.bottom>gb-4)l.classList.add("up")};new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList&&m.target.classList.contains("size-list"))fix(m.target)})).observe(document.getElementById("grid"),{subtree:true,attributes:true,attributeFilter:["hidden"]})})();
 </script>
 </body>
 </html>
